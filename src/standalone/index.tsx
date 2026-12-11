@@ -1,6 +1,6 @@
 import "./preloads";
-import React, { useMemo, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
 import CssBaseline from "@mui/material/CssBaseline";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -359,9 +359,12 @@ function App() {
     );
 }
 
-ReactDOM.render(
-    <React.StrictMode>
+const container = document.getElementById("root");
+if (!container) {
+    throw new Error("Root element not found");
+}
+createRoot(container).render(
+    <StrictMode>
         <App />
-    </React.StrictMode>,
-    document.getElementById("root"),
+    </StrictMode>,
 );
