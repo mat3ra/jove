@@ -50,7 +50,7 @@
         "@emotion/react": "^11.11.0",
         "@emotion/styled": "^11.11.0",
         "@mat3ra/ade": "2026.8.18-0",
-        "@mat3ra/code": "2026.8.18-0",
+        "@mat3ra/code": "https://github.com/mat3ra/code/releases/download/wip-c598e91/code.tgz",
         "@mat3ra/cove": "https://github.com/mat3ra/cove/releases/download/wip-db627be/cove.tgz",
         "@mat3ra/esse": "2026.8.18-2",
         "@mat3ra/ide": "2026.10.31-0",

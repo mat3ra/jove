@@ -79,29 +79,9 @@ function getAllMaterialJsons(): any[] {
 const allWorkflowJsons = getAllWorkflowJsons();
 const allMaterialJsons = getAllMaterialJsons();
 
-// React 19's dev build reads every getter of a changed prop, and `hash` throws on an entity without
-// one (standata JSON, the mock job), so the entities passed as props get theirs filled in.
-function fillMissingHash(entity: any) {
-    if (entity?.calculateHash && entity.prop("hash") === undefined) {
-        entity.hash = entity.calculateHash();
-    }
-}
-
-function fillWorkflowHashes(workflow: any) {
-    fillMissingHash(workflow);
-    (workflow.subworkflowInstances ?? []).forEach((subworkflow: any) => {
-        [subworkflow, subworkflow.applicationInstance, subworkflow.modelInstance]
-            .concat(subworkflow.modelInstance?.Method, subworkflow.unitsInstances ?? [])
-            .forEach(fillMissingHash);
-    });
-    (workflow.unitInstances ?? []).forEach(fillMissingHash);
-}
-
 function tryCreateWorkflow(json: any): InstanceType<typeof Workflow> | null {
     try {
-        const workflow = new Workflow(json);
-        fillWorkflowHashes(workflow);
-        return workflow;
+        return new Workflow(json);
     } catch (error) {
         console.error("[jove standalone] Workflow construction failed:", error);
         return null;
@@ -258,16 +238,13 @@ function App() {
             materialInstance.formula || materialInstance.name || "Material"
         }`;
         // Restore real jode Job in the demo
-        const standaloneJob = new Job({
+        return new Job({
             _id: "standalone-job-1",
             id: "standalone-job-1",
             name,
             status: "finished",
             workflow: selectedWorkflowJson,
         });
-        fillMissingHash(standaloneJob);
-        fillWorkflowHashes(standaloneJob.workflowInstance);
-        return standaloneJob;
     }, [wodeWorkflow, materialInstance, selectedWorkflowJson]);
 
     const [tab, setTab] = useState<"materials" | "results" | "files">("results");
