@@ -1,6 +1,6 @@
 import "./preloads";
-import React, { useMemo, useState } from "react";
-import ReactDOM from "react-dom";
+import React, { StrictMode, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
 import CssBaseline from "@mui/material/CssBaseline";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -106,7 +106,7 @@ function createMockResultsProperties(
 
     return subworkflowInstances.slice(0, 2).map((subworkflow: any, index: number) => {
         const unitName = subworkflow?.name ?? `Subworkflow ${index + 1}`;
-        const unitInstance = (subworkflow?.units)?.[0] ?? {};
+        const unitInstance = subworkflow?.units?.[0] ?? {};
         const mockUnit = { ...unitInstance, statusCls: "success" };
 
         const results = [
@@ -137,17 +137,20 @@ function StandaloneMaterialViewer({ material }: { material: any }) {
                 {material?.name || material?.formula || "Material Details"}
             </Typography>
             <Typography variant="body2" sx={{ opacity: 0.6, mb: 2 }}>
-                Standalone viewer showing raw material JSON. (In production webapp, this renders a full 3D interactive viewer).
+                Standalone viewer showing raw material JSON. (In production webapp, this renders a
+                full 3D interactive viewer).
             </Typography>
-            <pre style={{
-                background: "rgba(255,255,255,0.03)",
-                padding: "16px",
-                borderRadius: "8px",
-                border: "1px solid rgba(255,255,255,0.08)",
-                overflowX: "auto",
-                fontFamily: "monospace",
-                fontSize: "0.85rem",
-            }}>
+            <pre
+                style={{
+                    background: "rgba(255,255,255,0.03)",
+                    padding: "16px",
+                    borderRadius: "8px",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    overflowX: "auto",
+                    fontFamily: "monospace",
+                    fontSize: "0.85rem",
+                }}
+            >
                 {JSON.stringify(raw, null, 2)}
             </pre>
         </Box>
@@ -172,14 +175,19 @@ function StandaloneFilesExplorer() {
             </Typography>
             <List dense disablePadding>
                 {PREBAKED_JOB_FILES.map((file) => (
-                    <ListItem key={file.name} sx={{ py: 1, borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
+                    <ListItem
+                        key={file.name}
+                        sx={{ py: 1, borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+                    >
                         <ListItemIcon sx={{ minWidth: 36 }}>
                             <InsertDriveFileIcon fontSize="small" sx={{ opacity: 0.6 }} />
                         </ListItemIcon>
                         <ListItemText
                             primary={file.name}
                             secondary={file.size}
-                            primaryTypographyProps={{ variant: "body2", sx: { fontWeight: 500 } }}
+                            slotProps={{
+                                primary: { variant: "body2", sx: { fontWeight: 500 } },
+                            }}
                         />
                     </ListItem>
                 ))}
@@ -216,7 +224,9 @@ function App() {
     const materialInstance = useMemo(() => {
         const materialWithId = {
             ...selectedMaterialJson,
-            _id: selectedMaterialJson._id ?? `standalone-mat-${selectedMaterialJson.formula ?? "Si"}`,
+            _id:
+                selectedMaterialJson._id ??
+                `standalone-mat-${selectedMaterialJson.formula ?? "Si"}`,
         };
         try {
             return new Material(materialWithId);
@@ -254,7 +264,9 @@ function App() {
             <ThemeProvider theme={demoTheme}>
                 <CssBaseline />
                 <Box sx={{ p: 4, color: "error.main" }}>
-                    <Typography variant="h6">Failed to construct workflow/job from selected data.</Typography>
+                    <Typography variant="h6">
+                        Failed to construct workflow/job from selected data.
+                    </Typography>
                     <Typography variant="body2" sx={{ mt: 1, opacity: 0.7 }}>
                         Check the console for details.
                     </Typography>
@@ -278,22 +290,30 @@ function App() {
                         borderBottom: "1px solid rgba(255,255,255,0.08)",
                         bgcolor: "background.paper",
                         flexShrink: 0,
-                    }}>
+                    }}
+                >
                     <Typography
                         variant="h6"
-                        sx={{ fontWeight: 700, color: "primary.main", mr: 2, flexShrink: 0 }}>
+                        sx={{ fontWeight: 700, color: "primary.main", mr: 2, flexShrink: 0 }}
+                    >
                         jove — Job Viewer
                     </Typography>
-                    <Stack direction="row" spacing={2} alignItems="center" flexWrap="wrap">
+                    <Stack
+                        direction="row"
+                        spacing={2}
+                        sx={{
+                            alignItems: "center",
+                            flexWrap: "wrap",
+                        }}
+                    >
                         <FormControl size="small" sx={{ minWidth: 280 }}>
                             <InputLabel id="workflow-select-label">Workflow</InputLabel>
                             <Select
                                 labelId="workflow-select-label"
                                 value={workflowIndex}
                                 label="Workflow"
-                                onChange={(event) =>
-                                    setWorkflowIndex(Number(event.target.value))
-                                }>
+                                onChange={(event) => setWorkflowIndex(Number(event.target.value))}
+                            >
                                 {allWorkflowJsons.map((wf: any, i: number) => (
                                     <MenuItem key={i} value={i}>
                                         {wf?.name ?? `Workflow ${i + 1}`}
@@ -308,9 +328,8 @@ function App() {
                                 labelId="material-select-label"
                                 value={materialIndex}
                                 label="Material"
-                                onChange={(event) =>
-                                    setMaterialIndex(Number(event.target.value))
-                                }>
+                                onChange={(event) => setMaterialIndex(Number(event.target.value))}
+                            >
                                 {allMaterialJsons.map((mat: any, i: number) => (
                                     <MenuItem key={i} value={i}>
                                         {mat?.name ?? mat?.formula ?? `Material ${i + 1}`}
@@ -331,14 +350,17 @@ function App() {
                 <Tabs
                     value={tab}
                     onChange={(_e, value) => setTab(value)}
-                    sx={{ px: 2, borderBottom: "1px solid rgba(255,255,255,0.08)", flexShrink: 0 }}>
+                    sx={{ px: 2, borderBottom: "1px solid rgba(255,255,255,0.08)", flexShrink: 0 }}
+                >
                     <Tab label="Materials" value="materials" />
                     <Tab label="Results" value="results" />
                     <Tab label="Files" value="files" />
                 </Tabs>
 
                 <Box sx={{ flex: 1, overflow: "auto" }}>
-                    {tab === "materials" && <StandaloneMaterialViewer material={materialInstance} />}
+                    {tab === "materials" && (
+                        <StandaloneMaterialViewer material={materialInstance} />
+                    )}
                     {tab === "results" && (
                         <ResultsTab
                             className=""
@@ -359,9 +381,12 @@ function App() {
     );
 }
 
-ReactDOM.render(
-    <React.StrictMode>
+const container = document.getElementById("root");
+if (!container) {
+    throw new Error("Root element not found");
+}
+createRoot(container).render(
+    <StrictMode>
         <App />
-    </React.StrictMode>,
-    document.getElementById("root"),
+    </StrictMode>,
 );
