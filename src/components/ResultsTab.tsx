@@ -81,7 +81,14 @@ export default function ResultsTab({
     calculateFermiEnergy,
 }: ResultsTabProps) {
     return (
-        <Box className={setClass(className)} id={id} role={role} p={2}>
+        <Box
+            className={setClass(className)}
+            id={id}
+            role={role}
+            sx={{
+                p: 2,
+            }}
+        >
             <div className="mini-charts">
                 {resultsProperties.map((item, index) => {
                     return (

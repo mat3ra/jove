@@ -40,7 +40,7 @@ export default defineConfig({
         port: 3008,
     },
     resolve: {
-        dedupe: ["@mat3ra/esse", "@mui/material", "@mui/styles", "@emotion/react", "@emotion/styled"],
+        dedupe: ["@mat3ra/esse", "@mui/material", "@emotion/react", "@emotion/styled"],
         alias: [
             {
                 find: /^moment$/,

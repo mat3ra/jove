@@ -235,7 +235,12 @@ export default function UnitResult({
                             );
                             const entityName = `Iteration: ${(firstResult?.repetition || 0) + 1}`;
                             return (
-                                <Box m={2} key={firstResult?.repetition}>
+                                <Box
+                                    key={firstResult?.repetition}
+                                    sx={{
+                                        m: 2,
+                                    }}
+                                >
                                     <Accordion
                                         defaultExpanded
                                         expanded={isActivePanel}
