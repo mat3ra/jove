@@ -20,10 +20,15 @@ import groupBy from "lodash/groupBy";
 import React, { useEffect, useMemo, useState } from "react";
 import s from "underscore.string";
 
+import { addFermiEnergies } from "../utils/addFermiEnergies";
 import ConvergenceChart from "./ConvergenceChart";
 
 /** Package-native fallback when no host-injected material viewer is provided. */
-function DefaultMaterialComponent({ material: materialProp }: { material?: InstanceType<typeof Material> }) {
+function DefaultMaterialComponent({
+    material: materialProp,
+}: {
+    material?: InstanceType<typeof Material>;
+}) {
     return <Box component="span">{materialProp?.name ?? materialProp?.formula ?? "Material"}</Box>;
 }
 
@@ -82,7 +87,7 @@ interface UnitResultProps {
     /** Optional Fermi energy calculator. */
     calculateFermiEnergy?: (
         subworkflow: Subworkflow,
-        firstResult: any,
+        result: any,
         jobProperties: JovePropertyHolder[],
     ) => number | undefined;
 }
@@ -163,17 +168,12 @@ export default function UnitResult({
     };
 
     const addFermiEnergy = (repetitionResult: any[], jobProps: JovePropertyHolder[]) => {
-        if (repetitionResult.length === 0) {
-            return [];
-        }
-        const firstResult = repetitionResult[0];
-        const fermiEnergy = calculateFermiEnergy
-            ? calculateFermiEnergy(subworkflow, firstResult, jobProps)
-            : undefined;
-        return repetitionResult.map((result) => ({
-            ...result,
-            fermiEnergy,
-        }));
+        return addFermiEnergies(
+            repetitionResult,
+            calculateFermiEnergy
+                ? (result) => calculateFermiEnergy(subworkflow, result, jobProps)
+                : undefined,
+        );
     };
 
     const convergenceSeries = useMemo(() => {
@@ -185,7 +185,8 @@ export default function UnitResult({
             className="unit-results"
             data-tid={s.slugify(`${subworkflow?.name}-${unit?.name}`)}
             expanded={expanded}
-            onChange={() => setExpanded(!expanded)}>
+            onChange={() => setExpanded(!expanded)}
+        >
             <AccordionSummary expandIcon={<IconByName name="shapes.arrow.down" />}>
                 <Box sx={{ backgroundColor: "background.paper", p: 2 }}>
                     {EntityNameComponent ? (
@@ -195,7 +196,10 @@ export default function UnitResult({
                             {ENTITY_ICONS?.unit && <IconByName name={ENTITY_ICONS.unit} />}
                             <Box component="span">{name}</Box>
                             {subtitle && (
-                                <Box component="span" sx={{ color: "text.secondary", fontSize: "0.85em" }}>
+                                <Box
+                                    component="span"
+                                    sx={{ color: "text.secondary", fontSize: "0.85em" }}
+                                >
                                     {subtitle}
                                 </Box>
                             )}
@@ -203,7 +207,8 @@ export default function UnitResult({
                                 <Box
                                     component="span"
                                     sx={{ color: "text.secondary", fontSize: "0.75em" }}
-                                    onClick={() => setExpanded(!expanded)}>
+                                    onClick={() => setExpanded(!expanded)}
+                                >
                                     ({status})
                                 </Box>
                             )}
@@ -236,14 +241,17 @@ export default function UnitResult({
                                         expanded={isActivePanel}
                                         onChange={() => {
                                             setActivePanel(isActivePanel ? -1 : index);
-                                        }}>
+                                        }}
+                                    >
                                         <AccordionSummary
-                                            expandIcon={<IconByName name="shapes.arrow.down" />}>
+                                            expandIcon={<IconByName name="shapes.arrow.down" />}
+                                        >
                                             <Box
                                                 sx={{
                                                     backgroundColor: "background.paper",
                                                     p: 2,
-                                                }}>
+                                                }}
+                                            >
                                                 <Box component="span">{entityName}</Box>
                                             </Box>
                                         </AccordionSummary>
@@ -251,16 +259,18 @@ export default function UnitResult({
                                         <AccordionDetails>
                                             <ResultsView
                                                 results={extendedRepetitionResult}
-                                                extraConfig={{
-                                                    material,
-                                                    materials: materials as any,
-                                                    MaterialComponent,
-                                                    MaterialComponentProps: {
-                                                        profile,
-                                                    },
-                                                    DataGridComponent,
-                                                    getFileContent,
-                                                } as any}
+                                                extraConfig={
+                                                    {
+                                                        material,
+                                                        materials: materials as any,
+                                                        MaterialComponent,
+                                                        MaterialComponentProps: {
+                                                            profile,
+                                                        },
+                                                        DataGridComponent,
+                                                        getFileContent,
+                                                    } as any
+                                                }
                                             />
                                         </AccordionDetails>
                                     </Accordion>
@@ -271,16 +281,18 @@ export default function UnitResult({
                 ) : (
                     <ResultsView
                         results={addFermiEnergy(results, jobProperties)}
-                        extraConfig={{
-                            material,
-                            materials: materials as any,
-                            MaterialComponent,
-                            MaterialComponentProps: {
-                                profile,
-                            },
-                            DataGridComponent,
-                            getFileContent,
-                        } as any}
+                        extraConfig={
+                            {
+                                material,
+                                materials: materials as any,
+                                MaterialComponent,
+                                MaterialComponentProps: {
+                                    profile,
+                                },
+                                DataGridComponent,
+                                getFileContent,
+                            } as any
+                        }
                     />
                 )}
             </AccordionDetails>

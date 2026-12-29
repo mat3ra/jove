@@ -59,7 +59,7 @@ interface ResultsTabProps {
     };
     calculateFermiEnergy?: (
         subworkflow: Subworkflow,
-        firstResult: any,
+        result: any,
         jobProperties: JovePropertyHolder[],
     ) => number | undefined;
 }
