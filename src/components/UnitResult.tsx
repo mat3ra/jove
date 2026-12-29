@@ -20,6 +20,7 @@ import groupBy from "lodash/groupBy";
 import React, { useEffect, useMemo, useState } from "react";
 import s from "underscore.string";
 
+import { addFermiEnergies } from "../utils/addFermiEnergies";
 import ConvergenceChart from "./ConvergenceChart";
 
 /** Package-native fallback when no host-injected material viewer is provided. */
@@ -86,7 +87,7 @@ interface UnitResultProps {
     /** Optional Fermi energy calculator. */
     calculateFermiEnergy?: (
         subworkflow: Subworkflow,
-        firstResult: any,
+        result: any,
         jobProperties: JovePropertyHolder[],
     ) => number | undefined;
 }
@@ -167,17 +168,12 @@ export default function UnitResult({
     };
 
     const addFermiEnergy = (repetitionResult: any[], jobProps: JovePropertyHolder[]) => {
-        if (repetitionResult.length === 0) {
-            return [];
-        }
-        const firstResult = repetitionResult[0];
-        const fermiEnergy = calculateFermiEnergy
-            ? calculateFermiEnergy(subworkflow, firstResult, jobProps)
-            : undefined;
-        return repetitionResult.map((result) => ({
-            ...result,
-            fermiEnergy,
-        }));
+        return addFermiEnergies(
+            repetitionResult,
+            calculateFermiEnergy
+                ? (result) => calculateFermiEnergy(subworkflow, result, jobProps)
+                : undefined,
+        );
     };
 
     const convergenceSeries = useMemo(() => {
