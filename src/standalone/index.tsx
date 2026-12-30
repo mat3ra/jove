@@ -31,6 +31,8 @@ import * as Jode from "@mat3ra/jode";
 const { Job } = Jode;
 import { ResultsTab, type ResultsProps } from "@mat3ra/jove";
 
+import JobExplorerDemo from "./explorer/JobExplorerDemo";
+
 // NOTE (injection pattern): the standalone demo does NOT embed @mat3ra/job-designer.
 // job-designer is the heavy, Meteor-coupled editor shell; embedding it drags in the
 // whole workflow-designer → wove → reactflow → simpl-schema stub chain. Instead the
@@ -257,7 +259,7 @@ function App() {
         });
     }, [wodeWorkflow, materialInstance, selectedWorkflowJson]);
 
-    const [tab, setTab] = useState<"materials" | "results" | "files">("results");
+    const [tab, setTab] = useState<"materials" | "results" | "files" | "explorer">("results");
 
     if (!wodeWorkflow || !job) {
         return (
@@ -355,6 +357,7 @@ function App() {
                     <Tab label="Materials" value="materials" />
                     <Tab label="Results" value="results" />
                     <Tab label="Files" value="files" />
+                    <Tab label="Explorer" value="explorer" />
                 </Tabs>
 
                 <Box sx={{ flex: 1, overflow: "auto" }}>
@@ -375,6 +378,7 @@ function App() {
                         />
                     )}
                     {tab === "files" && <StandaloneFilesExplorer />}
+                    {tab === "explorer" && <JobExplorerDemo workflows={allWorkflowJsons} />}
                 </Box>
             </Box>
         </ThemeProvider>

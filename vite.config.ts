@@ -67,15 +67,6 @@ export default defineConfig({
                 find: /^@mat3ra\/prode\/dist\/(.*)$/,
                 replacement: path.resolve(__dirname, "node_modules/@mat3ra/prode/dist/$1"),
             },
-            // MUI ESM fixes.
-            {
-                find: /^@mui\/system\/(?!esm\/)(.*)$/,
-                replacement: path.resolve(__dirname, "node_modules/@mui/system/esm/$1"),
-            },
-            {
-                find: /^@mui\/icons-material\/(?!esm\/)(.*)$/,
-                replacement: path.resolve(__dirname, "node_modules/@mui/icons-material/esm/$1"),
-            },
             // lodash → lodash-es for tree-shaking.
             {
                 find: /^lodash\/(?!es\/)(.*)$/,
