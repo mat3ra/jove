@@ -21,7 +21,8 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
 
-import { WorkflowStandata, MaterialStandata } from "@mat3ra/standata";
+import { MaterialStandata } from "@mat3ra/standata";
+import { WorkflowStandata } from "@mat3ra/standata/dist/js/workflow";
 // Deep-path import — bypasses @mat3ra/wode's barrel (index.js), which eagerly
 // requires the PointsPath context-providers tree and, through it, @mat3ra/made's
 // CJS bundle. Workflow.js/Subworkflow.js themselves never touch @mat3ra/made.
