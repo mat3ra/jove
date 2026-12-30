@@ -1,35 +1,36 @@
 import "./preloads";
-import React, { StrictMode, useMemo, useState } from "react";
-import { createRoot } from "react-dom/client";
-import CssBaseline from "@mui/material/CssBaseline";
-import { createTheme, ThemeProvider } from "@mui/material/styles";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import Select from "@mui/material/Select";
-import Chip from "@mui/material/Chip";
-import Stack from "@mui/material/Stack";
-import Divider from "@mui/material/Divider";
 
-import Tab from "@mui/material/Tab";
-import Tabs from "@mui/material/Tabs";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
-
-import { WorkflowStandata, MaterialStandata } from "@mat3ra/standata";
+import * as Jode from "@mat3ra/jode";
+import { type ResultsProps, ResultsTab } from "@mat3ra/jove";
+import { Material } from "@mat3ra/made";
+import { MaterialStandata } from "@mat3ra/standata";
+import { WorkflowStandata } from "@mat3ra/standata/dist/js/workflow";
 // Deep-path import — bypasses @mat3ra/wode's barrel (index.js), which eagerly
 // requires the PointsPath context-providers tree and, through it, @mat3ra/made's
 // CJS bundle. Workflow.js/Subworkflow.js themselves never touch @mat3ra/made.
 import Workflow from "@mat3ra/wode/dist/js/Workflow";
-import { Material } from "@mat3ra/made";
-import * as Jode from "@mat3ra/jode";
+import InsertDriveFileIcon from "@mui/icons-material/InsertDriveFile";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import CssBaseline from "@mui/material/CssBaseline";
+import Divider from "@mui/material/Divider";
+import FormControl from "@mui/material/FormControl";
+import InputLabel from "@mui/material/InputLabel";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
+import Stack from "@mui/material/Stack";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import Tab from "@mui/material/Tab";
+import Tabs from "@mui/material/Tabs";
+import Typography from "@mui/material/Typography";
+import React, { StrictMode, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+
 const { Job } = Jode;
-import { ResultsTab, type ResultsProps } from "@mat3ra/jove";
 
 // NOTE (injection pattern): the standalone demo does NOT embed @mat3ra/job-designer.
 // job-designer is the heavy, Meteor-coupled editor shell; embedding it drags in the

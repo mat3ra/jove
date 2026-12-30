@@ -1,11 +1,11 @@
 /* eslint-disable react/prop-types */
 /* eslint-disable react/no-array-index-key */
 import type { Subworkflow } from "@mat3ra/wode";
-import type { UnitWithFlowchart } from "./UnitResult";
 import Box from "@mui/material/Box";
 import setClass from "classnames";
 import React from "react";
 
+import type { UnitWithFlowchart } from "./UnitResult";
 import UnitResult from "./UnitResult";
 
 // ---------------------------------------------------------------------------
