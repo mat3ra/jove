@@ -17,19 +17,20 @@ npm install @mat3ra/jove
 given and reports what the user changes: loading and storing are up to the app.
 
 ```tsx
-import {
-    JOB_COLUMNS,
-    JOB_SEARCH_FIELDS,
-    JobExplorer,
-} from "@mat3ra/jove/dist/components/explorer";
+import { JOB_COLUMNS, JOB_SEARCH_FIELDS, JobExplorer } from "@mat3ra/jove/dist/components/explorer";
 
 // Module-level constants: a new array on each render rebuilds the grid.
-const COLUMNS = [...JOB_COLUMNS, { id: "owner", title: "Owner", value: ({ owner }) => owner }];
+const COLUMNS = [
+    ...Object.values({ ...JOB_COLUMNS, icon: ownIconColumn }),
+    { id: "owner", title: "Owner", value: ({ owner }) => owner },
+];
 const SEARCH = { fields: JOB_SEARCH_FIELDS, jsonSchema };
 
 <JobExplorer {...list} columns={COLUMNS} search={SEARCH} onOpen={openJob} />;
 ```
 
+- Without `columns` it shows all of `JOB_COLUMNS`. For a short list, pick by name:
+  `[JOB_COLUMNS.name, JOB_COLUMNS.status]`.
 - It needs `@mui/x-data-grid-premium`, Material UI 9 and cove's theme. It is not in the main export, so
   who only shows a job does not load the grid.
 - The ids of the columns are in the users' saved columns: do not rename them.

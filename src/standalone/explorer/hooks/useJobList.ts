@@ -1,4 +1,5 @@
 import {
+    type ExplorerColumn,
     type ExplorerRow,
     type ExplorerSet,
     type ExplorerState,
@@ -11,6 +12,7 @@ import sift from "sift";
 
 import { type ExplorerJob, JOB_COLUMNS } from "../../../components/explorer";
 
+const COLUMNS = Object.values<ExplorerColumn<ExplorerJob>>(JOB_COLUMNS);
 const PERMISSIONS = { open: true, expand: true, collapse: true };
 
 /** What an app's server does for its explorer, here in memory: searches, sorts and cuts out a page. */
@@ -48,7 +50,7 @@ function findJobs(jobs: ExplorerJob[], state: ExplorerState) {
 
 function sortJobs(jobs: ExplorerJob[], sort: ExplorerState["sort"]) {
     const [{ columnId, direction } = { columnId: "", direction: "asc" as const }] = sort;
-    const sortBy = JOB_COLUMNS.find(({ id }) => id === columnId)?.sortBy;
+    const sortBy = COLUMNS.find(({ id }) => id === columnId)?.sortBy;
 
     return sortBy ? orderBy(jobs, sortBy, direction) : jobs;
 }

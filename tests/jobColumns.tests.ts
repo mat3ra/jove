@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-floating-promises */
+import type { ExplorerColumn } from "@mat3ra/cove/dist/mui-composed/components/entity-explorer";
 import { type WorkflowSchema, QueueNameEnum } from "@mat3ra/esse/dist/js/types";
 import { WorkflowStandata } from "@mat3ra/standata";
 import assert from "node:assert";
@@ -34,8 +35,10 @@ const finishedJob: ExplorerJob = {
     ],
 };
 
+const columns = Object.values<ExplorerColumn<ExplorerJob>>(JOB_COLUMNS);
+
 const getValues = (job: ExplorerJob) =>
-    Object.fromEntries(JOB_COLUMNS.map(({ id, value }) => [id, value?.(job)]));
+    Object.fromEntries(columns.map(({ id, value }) => [id, value?.(job)]));
 
 test("JOB_COLUMNS shows the fields of a plain job", () => {
     const [{ application }] = workflow.subworkflows;
@@ -112,7 +115,7 @@ test("the run time of an active job counts to now", () => {
 
 test("JOB_COLUMNS keeps the ids the users' saved columns refer to", () => {
     assert.deepStrictEqual(
-        JOB_COLUMNS.map(({ id }) => id),
+        columns.map(({ id }) => id),
         [
             "entityIcon",
             "name",
@@ -130,6 +133,15 @@ test("JOB_COLUMNS keeps the ids the users' saved columns refer to", () => {
             "description",
         ],
     );
+});
+
+test("an app picks a column by its name, and replaces one in its place", () => {
+    const icon = { ...JOB_COLUMNS.icon, width: 50 };
+    const [firstColumn, ...otherColumns] = Object.values({ ...JOB_COLUMNS, icon });
+
+    assert.strictEqual(JOB_COLUMNS.status.id, "Status");
+    assert.strictEqual(firstColumn, icon);
+    assert.deepStrictEqual(otherColumns, columns.slice(1));
 });
 
 /** What MongoDB returns for a projection of these paths. */
@@ -166,7 +178,7 @@ test("JOB_COLUMNS shows the same for a job with only the fields of the column", 
     const nestedWorkflow = { ...otherWorkflow, workflows: [{ ...otherWorkflow, workflows: [] }] };
     const job = { ...finishedJob, workflow: { ...workflow, workflows: [nestedWorkflow] } };
 
-    JOB_COLUMNS.forEach(({ id, value, fields = [] }) => {
+    columns.forEach(({ id, value, fields = [] }) => {
         assert.strictEqual(value?.(pickFields(job, fields) as ExplorerJob), value?.(job), id);
     });
     assert.ok(
