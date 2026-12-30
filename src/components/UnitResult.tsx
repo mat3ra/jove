@@ -1,16 +1,9 @@
-import IconByName from "@mat3ra/cove/dist/mui/components/icon/IconByName";
 import { ENTITY_ICONS } from "@mat3ra/cove/dist/mui/components/icon/entityIcons";
+import IconByName from "@mat3ra/cove/dist/mui/components/icon/IconByName";
 import { Material } from "@mat3ra/made";
 import { PropertyName } from "@mat3ra/prode";
 import { ResultsView } from "@mat3ra/prove";
 import type { BaseUnit, Subworkflow } from "@mat3ra/wode";
-
-/**
- * Helper type — BaseUnit's mixin chain exposes `flowchartId` and `name`
- * at runtime, but tsc cannot infer them through the mixin constructor
- * pattern.  This intersection makes them visible to the type checker.
- */
-export type UnitWithFlowchart = BaseUnit & { flowchartId: string; name: string };
 import Accordion from "@mui/material/Accordion";
 import AccordionDetails from "@mui/material/AccordionDetails";
 import AccordionSummary from "@mui/material/AccordionSummary";
@@ -22,6 +15,13 @@ import s from "underscore.string";
 
 import { addFermiEnergies } from "../utils/addFermiEnergies";
 import ConvergenceChart from "./ConvergenceChart";
+
+/**
+ * Helper type — BaseUnit's mixin chain exposes `flowchartId` and `name`
+ * at runtime, but tsc cannot infer them through the mixin constructor
+ * pattern.  This intersection makes them visible to the type checker.
+ */
+export type UnitWithFlowchart = BaseUnit & { flowchartId: string; name: string };
 
 /** Package-native fallback when no host-injected material viewer is provided. */
 function DefaultMaterialComponent({
